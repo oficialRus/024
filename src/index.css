@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: #0B1A2B;
+    color: #AAB3C5;
+    font-family: 'Inter', 'Manrope', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl bg-blue-500 text-white font-semibold text-sm transition-all duration-200 hover:bg-blue-400 hover:shadow-glow-blue active:scale-95 cursor-pointer;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl border border-gray-600 text-gray-300 font-semibold text-sm transition-all duration-200 hover:border-blue-500 hover:text-white active:scale-95 cursor-pointer;
+  }
+  
+  .card {
+    @apply bg-navy-800 border border-gray-700 rounded-2xl p-6 transition-all duration-300;
+    border-color: rgba(74, 85, 104, 0.3);
+  }
+  
+  .card:hover {
+    border-color: rgba(30, 94, 255, 0.3);
+    box-shadow: 0 8px 40px rgba(30, 94, 255, 0.12);
+  }
+  
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #1E5EFF 0%, #2BC4B7 100%);
+  }
+  
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-white;
+  }
+  
+  .section-subtitle {
+    @apply text-gray-300 text-lg mt-3 max-w-2xl;
+  }
+  
+  .glass {
+    background: rgba(15, 36, 64, 0.6);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  
+  .probability-bar {
+    @apply h-1.5 rounded-full overflow-hidden;
+    background: rgba(74, 85, 104, 0.3);
+  }
+  
+  .probability-bar-fill {
+    @apply h-full rounded-full transition-all duration-500;
+    background: linear-gradient(90deg, #1E5EFF, #2BC4B7);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #1E5EFF 0%, #2BC4B7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B1A2B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 94, 255, 0.4);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(30, 94, 255, 0.7);
+}
+
+/* Chart animation */
+@keyframes drawLine {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+.chart-line {
+  stroke-dasharray: 1000;
+  animation: drawLine 2s ease-out forwards;
+}
+
+/* Glow pulse for live dot */
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.4); }
+}
+
+.live-dot {
+  animation: livePulse 2s ease-in-out infinite;
+}
+
